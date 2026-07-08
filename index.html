@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz cumpleaños</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="nebula"></div>
+  <audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+
+  <main id="app">
+    <section class="screen active" id="menu">
+      <div class="game-card hero">
+        <div class="badge">GALAXY LOVE QUEST</div>
+        <h1>Feliz cumpleaños<br><span>mi vida</span></h1>
+        <p>Antes de entrar a tu regalo hay dos puertas que solo tú puedes abrir.</p>
+        <button class="pixel primary" id="startBtn">ENTRAR</button>
+        <button class="pixel ghost" id="musicBtn">🎵 PRENDER CANCIÓN</button>
+      </div>
+    </section>
+
+    <section class="screen" id="gateGame">
+      <div class="game-card rose-card">
+        <div class="badge">PUERTA 1 / 2</div>
+        <h2>Donde empezó todo 🎮</h2>
+        <p>Para abrir la primera puerta escribe el juego donde nos conocimos.</p>
+        <input id="gameInput" maxlength="20" placeholder="respuesta" autocomplete="off" />
+        <button class="pixel primary" id="gameBtn">ABRIR PUERTA</button>
+        <p class="hint" id="gameMsg">Pista: ahí empezó nuestra historia.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="gateDate">
+      <div class="game-card rose-card">
+        <div class="badge">PUERTA 2 / 2</div>
+        <h2>Nuestra fecha 💜</h2>
+        <p>Ahora escribe nuestro aniversario.</p>
+        <input id="dateInput" maxlength="10" placeholder="dd/mm" autocomplete="off" />
+        <button class="pixel primary" id="dateBtn">DESBLOQUEAR</button>
+        <p class="hint" id="dateMsg">Formato: día/mes.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="choice">
+      <div class="game-card">
+        <h2>La entrada se abrió...</h2>
+        <p>¿Quieres comenzar esta aventura?</p>
+        <div class="btn-row play-area">
+          <button class="pixel primary" id="yesBtn">SÍ QUIERO ❤️</button>
+          <button class="pixel danger" id="noBtn">NO QUIERO</button>
+        </div>
+        <small id="noText">Pista: el botón de “no” se pone nervioso.</small>
+      </div>
+    </section>
+
+    <section class="screen" id="introVideo">
+      <div class="cinema">
+        <video id="memoryVideo" src="assets/recuerdo.mp4" playsinline loop muted></video>
+        <div class="cinema-text">
+          <h2>Primer recuerdo desbloqueado 🌌</h2>
+          <p>Hay momentos que duran segundos, pero se quedan guardados para siempre.</p>
+          <button class="pixel primary" data-next="starsGame">CONTINUAR</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="starsGame">
+      <div class="game-card wide">
+        <h2>Misión 1: atrapa 12 estrellas ⭐</h2>
+        <p>Cada estrella desbloquea un pedacito de esta galaxia.</p>
+        <div id="starZone"></div>
+        <div class="counter">Estrellas: <span id="starCount">0</span>/12</div>
+      </div>
+    </section>
+
+    <section class="screen" id="roseGame">
+      <div class="game-card wide rose-card">
+        <h2>Misión 2: junta 10 rosas moradas 🌹</h2>
+        <p>Son de tu color favorito. Atrápalas antes de seguir.</p>
+        <div id="roseZone"></div>
+        <div class="counter">Rosas: <span id="roseCount">0</span>/10</div>
+      </div>
+    </section>
+
+    <section class="screen" id="memoryGame">
+      <div class="game-card wide">
+        <h2>Misión 3: encuentra los pares 💫</h2>
+        <p>Destapa las cartas hasta encontrar todos los corazones iguales.</p>
+        <div id="cardsGrid"></div>
+        <div class="counter">Pares: <span id="pairCount">0</span>/4</div>
+      </div>
+    </section>
+
+    <section class="screen" id="puzzleGame">
+      <div class="game-card wide rose-card">
+        <h2>Misión 4: arma nuestro recuerdo 🧩</h2>
+        <p>Toca las piezas en orden hasta completar la foto.</p>
+        <div id="puzzle"></div>
+        <p class="hint" id="puzzleMsg">Piezas colocadas: 0/9</p>
+      </div>
+    </section>
+
+    <section class="screen" id="gallery">
+      <div class="topbar">
+        <h2>Álbum de recuerdos</h2>
+      </div>
+      <div class="album">
+        <article class="photo-card"><img src="assets/pokemon.jpeg"><p>Quién diría que unas playeras iguales terminarían siendo uno de mis recuerdos favoritos contigo.</p></article>
+        <article class="photo-card"><img src="assets/atardecer_juntos.jpeg"><p>Ese atardecer fue bonito, pero estar sentado a tu lado lo hizo inolvidable.</p></article>
+        <article class="photo-card"><img src="assets/selfie_lentes.jpeg"><p>Me encanta esta foto porque se siente como nosotros: sencilla, real y feliz.</p></article>
+        <article class="photo-card"><img src="assets/selfie_cerca.jpeg"><p>Mi foto favorita no es porque salgamos perfectos, sino porque salimos juntos.</p></article>
+        <article class="photo-card"><img src="assets/mar_ella.jpeg"><p>Mientras tú mirabas el mar, yo solo pensaba en lo afortunado que soy por haberte encontrado.</p></article>
+        <article class="photo-card"><img src="assets/ella_playa.jpeg"><p>Ese día el cielo, el mar y la luz parecían ponerse de acuerdo para verte bonita.</p></article>
+        <article class="photo-card"><img src="assets/playa_juntos.jpeg"><p>No fue la playa, no fue el sol, no fue el lugar. Fuiste tú.</p></article>
+        <article class="photo-card"><img src="assets/pato.jpeg"><p>Hasta el patito quiso aparecer en uno de nuestros recuerdos 😂❤️</p></article>
+      </div>
+      <button class="pixel primary floating-next" data-next="lettersGame">SIGUIENTE</button>
+    </section>
+
+    <section class="screen" id="lettersGame">
+      <div class="game-card wide rose-card">
+        <h2>Misión 5: encuentra 4 cartas 💌</h2>
+        <p>Están escondidas en esta galaxia. Tócalas para juntar pedacitos de mi corazón.</p>
+        <div id="letterZone"></div>
+        <div class="counter">Cartas: <span id="letterCount">0</span>/4</div>
+        <p class="hint" id="letterPhrase">Busca la primera carta...</p>
+      </div>
+    </section>
+
+    <section class="screen" id="holdHeart">
+      <div class="game-card wide">
+        <h2>Misión 6: carga el corazón ❤️</h2>
+        <p>Mantén presionado el corazón hasta llenarlo. Como nosotros: poquito a poquito, pero con todo el amor.</p>
+        <button id="bigHeart">❤️</button>
+        <div class="heartbar"><span id="heartFill"></span></div>
+        <p class="hint" id="heartMsg">Mantén presionado...</p>
+      </div>
+    </section>
+
+    <section class="screen" id="distancePoem">
+      <div class="game-card poem-card">
+        <div class="badge">POEMA DESBLOQUEADO</div>
+        <h2>La distancia no pudo</h2>
+        <p>Hay kilómetros entre nosotros, pero ninguno ha sabido separarme de ti.</p>
+        <p>A veces te extraño tanto que quisiera cerrar los ojos y aparecer donde estás.</p>
+        <p>Pero luego recuerdo que lo nuestro es fuerte, porque aprendimos a querernos incluso cuando no podíamos abrazarnos.</p>
+        <p>Y si el camino para verte vuelve a ser largo, yo lo volvería a recorrer, porque cualquier distancia vale la pena si al final estás tú.</p>
+        <button class="pixel primary" data-next="apology">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section class="screen" id="apology">
+      <div class="game-card poem-card rose-card">
+        <div class="badge">UN PEDACITO DE MI CORAZÓN</div>
+        <h2>Perdón si a veces soy celoso</h2>
+        <p>Perdón si a veces soy celoso. No es porque dude de ti, es porque eres mi más grande amor y me da miedo perderte.</p>
+        <p>A veces mi miedo habla antes que mi corazón, y sé que tú no mereces cargar con eso.</p>
+        <p>Estoy aprendiendo a amarte mejor, con más calma, con más confianza y con más seguridad.</p>
+        <p>Porque tú no mereces dudas, mereces paz. Mereces sentirte amada, cuidada y libre.</p>
+        <p>Y yo quiero ser alguien que te haga feliz, no alguien que te robe tranquilidad.</p>
+        <p>Te amo muchísimo, y por eso quiero seguir mejorando para ti, para mí y para lo nuestro.</p>
+        <button class="pixel primary" data-next="constellation">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section class="screen" id="constellation">
+      <div class="game-card wide">
+        <h2>Misión 7: toca la constelación ✨</h2>
+        <p>Toca las 6 luces para leer lo que significas para mí.</p>
+        <div id="constellationZone"></div>
+        <p class="hint" id="constellationMsg">Luces: 0/6</p>
+      </div>
+    </section>
+
+    <section class="screen" id="finale">
+      <div class="final-card">
+        <div class="gift" id="gift">🎁</div>
+        <h2>Presiona el regalo</h2>
+        <div id="letter" class="hidden">
+          <h1>Feliz cumpleaños, mi amor ❤️</h1>
+          <p>Quise regalarte algo distinto: un universo chiquito hecho con recuerdos, música, estrellas, rosas moradas y todo lo que siento por ti.</p>
+          <p>Aunque vivas lejos de mí, nunca te he sentido lejos de mi corazón. La distancia nos separa en kilómetros, pero también hizo que cada mensaje, cada llamada y cada abrazo valieran muchísimo más.</p>
+          <p>Gracias por existir, por hacerme feliz y por convertir días simples en recuerdos que guardo como tesoros.</p>
+          <p>Ojalá este cumpleaños te recuerde lo especial que eres para mí, lo mucho que te amo y lo mucho que deseo seguir construyendo momentos contigo.</p>
+          <h3>Nuestra historia apenas comienza...</h3>
+          <p class="signature">Con amor, Gabriel</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rose-field"><span>🌹</span><span>💜</span><span>🌹</span><span>💜</span><span>🌹</span><span>💜</span></div>
+  <button id="floatingMusic" class="music-float">🎵</button>
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
